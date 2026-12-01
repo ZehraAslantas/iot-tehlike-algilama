@@ -5,7 +5,7 @@ ESP32 tabanlı bu sistem iç mekânda **gaz kaçağı, su sızıntısı, su taş
 ## Ekip
 
 | Ad Soyad 
-|---|---|
+|---
 | Zehra Aslantaş 
 | Zeynep Rumeysa Geylani 
 | Ahsen Aslı Duran 
