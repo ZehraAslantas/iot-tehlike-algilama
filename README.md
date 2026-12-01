@@ -6,10 +6,10 @@ ESP32 tabanlı bu sistem iç mekânda **gaz kaçağı, su sızıntısı, su taş
 
 | Ad Soyad | Öğrenci No |
 |---|---|
-| Zehra Aslantaş | 2024123007 |
-| Zeynep Rumeysa Geylani | 2024123017 |
-| Ahsen Aslı Duran | 2024123022 |
-| Sudenas Baygın | 2024123337 |
+| Zehra Aslantaş | 
+| Zeynep Rumeysa Geylani | 
+| Ahsen Aslı Duran | 
+| Sudenas Baygın | 
 
 ## Özellikler
 
