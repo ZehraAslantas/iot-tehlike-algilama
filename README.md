@@ -51,6 +51,10 @@ flowchart LR
 | 3 × 10kΩ direnç | MQ-2 gerilim bölücü |
 | HW-131 güç modülü + 9V adaptör | Fan ve pompa için 5V besleme |
 
+## Devre Şeması
+
+![Devre şeması](docs/devre-semasi.svg)
+
 ## Pin Bağlantıları
 
 | Parça | ESP32 Pini | Not |
@@ -144,6 +148,20 @@ Tüm konular `iotekip-zehra/` önekini kullanır.
 ### 5. Web dashboard
 
 `docs/index.html` dosyası tarayıcıda açılır. Dashboard kullanıcı adı ve şifresiyle bağlanılır; şifre hiçbir yerde saklanmaz. Dashboard GitHub Pages üzerinden de yayınlanabilir (**Settings → Pages → main → /docs**).
+
+## Test Yöntemi
+
+Her bileşen önce `testler/` klasöründeki ayrı kodlarla tek başına doğrulanmış, ardından ana sistemde şu senaryolarla test edilmiştir:
+
+| Senaryo | Yapılan | Beklenen sonuç |
+|---|---|---|
+| Gaz kaçağı | Açılıştan 60 sn sonra MQ-2'ye çakmak gazı tutulur | Alarm, buzzer, LED; pencere açılır, fan çalışır; gaz bitince ~7 sn sonra kapanır |
+| Su sızıntısı | Su seviye sensörü suya batırılır | `SU SIZINTISI` alarmı |
+| Su taşkını | Zemin probu ve pompa ucu su kabına konur | `SU TASKINI` alarmı, pompa çalışır, en fazla 20 sn sonra durur |
+| Uzaktan kontrol | Dashboard'dan fan, pompa, pencere, LED açılıp kapatılır | İlgili cihaz tepki verir, durum panele geri bildirilir |
+| Bağlantı kesintisi | Hotspot kapatılır | Alarm ve otonom müdahale çalışmaya devam eder, bağlantı gelince otomatik yeniden bağlanır |
+| Cihaz kapanması | ESP32'nin USB'si çekilir | Dashboard birkaç saniye içinde `CİHAZ: OFFLINE` gösterir |
+| Hatalı giriş | Dashboard'a yanlış şifre girilir | Bağlantı reddedilir, hata mesajı gösterilir |
 
 ## Klasör Yapısı
 
