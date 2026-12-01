@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tehlike Algılama Paneli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root {
+  --bg: #eef1f4;
+  --panel: #ffffff;
+  --line: #d6dce3;
+  --fg: #16202b;
+  --muted: #5b6876;
+  --accent: #1f6feb;
+  --ok: #1a7f4b;
+  --ok-bg: #e3f4ea;
+  --warn: #b25e00;
+  --danger: #c4261d;
+  --danger-bg: #fbe6e4;
+  --track: #e2e7ec;
+  --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-data: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1419;
+    --panel: #171e26;
+    --line: #2a3540;
+    --fg: #e6edf3;
+    --muted: #93a1b0;
+    --accent: #58a6ff;
+    --ok: #3fb67a;
+    --ok-bg: #13301f;
+    --warn: #e3a03a;
+    --danger: #ff6b5e;
+    --danger-bg: #3a1714;
+    --track: #25303b;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  padding-block: max(20px, env(safe-area-inset-top, 0px)) max(32px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1040px; margin: 0 auto; display: grid; gap: 20px; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+h1 { font-family: var(--font-display); font-size: 1.6rem; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 0.9rem; margin: 2px 0 0; }
+.pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--panel);
+  font-family: var(--font-data); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em;
+}
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+.pill.on .dot { background: var(--ok); }
+.pill.off .dot { background: var(--danger); }
+.pill.wait .dot { background: var(--warn); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.login { max-width: 420px; display: grid; gap: 14px; }
+.login h2 { font-family: var(--font-display); font-size: 1.15rem; margin: 0; }
+.login p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+label { display: grid; gap: 6px; font-size: 0.85rem; font-weight: 600; }
+input {
+  font: inherit; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; width: 100%;
+}
+input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button { font: inherit; cursor: pointer; }
+.btn {
+  background: var(--accent); color: #fff; border: 0; border-radius: 8px;
+  padding: 11px 16px; font-weight: 600;
+}
+.btn:disabled { opacity: 0.6; cursor: wait; }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+.err { color: var(--danger); font-size: 0.88rem; min-height: 1.2em; margin: 0; }
+.alarm {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  border-radius: 12px; padding: 18px 20px; border: 1px solid var(--line);
+  background: var(--ok-bg);
+}
+.alarm.hot { background: var(--danger-bg); border-color: var(--danger); }
+.alarm .lbl { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.alarm .val { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--ok); }
+.alarm.hot .val { color: var(--danger); }
+.section-title { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.duo { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.sensor { display: grid; gap: 10px; }
+.sensor .name { font-weight: 600; font-size: 0.9rem; }
+.reading { font-family: var(--font-data); font-size: 2rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.reading small { font-size: 0.9rem; color: var(--muted); margin-left: 4px; }
+.sensor.over .reading { color: var(--danger); }
+.bar { position: relative; height: 8px; border-radius: 4px; background: var(--track); overflow: hidden; }
+.bar .fill { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); transition: width 0.4s ease; }
+.sensor.over .bar .fill { background: var(--danger); }
+.bar .tick { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--fg); opacity: 0.45; }
+.limit { font-size: 0.78rem; color: var(--muted); font-family: var(--font-data); }
+.state { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.state .v { font-family: var(--font-data); font-weight: 700; }
+.v.good { color: var(--ok); }
+.v.bad { color: var(--danger); }
+.v.act { color: var(--warn); }
+.ctrl { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ctrl .t { font-weight: 600; }
+.ctrl .d { font-size: 0.8rem; color: var(--muted); }
+.switch {
+  position: relative; width: 52px; height: 30px; flex: none;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--track);
+  transition: background 0.2s;
+}
+.switch::after {
+  content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px;
+  border-radius: 50%; background: var(--panel); box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  transition: transform 0.2s;
+}
+.switch[aria-checked="true"] { background: var(--ok); border-color: var(--ok); }
+.switch[aria-checked="true"]::after { transform: translateX(22px); }
+.switch:disabled { opacity: 0.5; cursor: not-allowed; }
+footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 0.82rem; }
+footer .mono { font-family: var(--font-data); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Tehlike Algılama Paneli</h1>
+      <p class="sub">ESP32 · MQTT over WebSocket (TLS) · EMQX</p>
+    </div>
+    <span class="pill off" id="conn"><span class="dot"></span><span id="connText">BAĞLI DEĞİL</span></span>
+  </header>
+
+  <form class="card login" id="loginForm" autocomplete="on">
+    <h2>Bağlan</h2>
+    <p>EMQX kullanıcı adı ve şifresiyle giriş yapın. Şifre hiçbir yere kaydedilmez.</p>
+    <label for="user">Kullanıcı adı
+      <input id="user" name="username" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+    </label>
+    <label for="pass">Şifre
+      <input id="pass" name="password" type="password" autocomplete="current-password" required>
+    </label>
+    <button class="btn" id="loginBtn" type="submit">Bağlan</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+
+  <main id="panel" hidden>
+    <div class="wrap">
+      <section class="alarm" id="alarmBox" aria-live="polite">
+        <div>
+          <div class="lbl">Alarm durumu</div>
+          <div class="val" id="alarmText">Bekleniyor…</div>
+        </div>
+        <span class="pill" id="devPill"><span class="dot"></span><span id="devText">CİHAZ: —</span></span>
+      </section>
+
+      <section>
+        <h2 class="section-title">Sensörler</h2>
+        <div class="grid" id="sensors"></div>
+      </section>
+
+      <section class="duo">
+        <div>
+          <h2 class="section-title">Müdahale durumu</h2>
+          <div class="card" style="display:grid;gap:12px">
+            <div class="state"><span>Pencere (servo)</span><span class="v" id="pencereVal">—</span></div>
+            <div class="state"><span>Fan (röle)</span><span class="v" id="fanVal">—</span></div>
+            <div class="state"><span>Pompa (röle)</span><span class="v" id="pompaVal">—</span></div>
+          </div>
+        </div>
+        <div>
+          <h2 class="section-title">Uzaktan kontrol</h2>
+          <div class="card" style="display:grid;gap:16px" id="controls"></div>
+        </div>
+      </section>
+
+      <footer>
+        <span>Son veri: <span class="mono" id="lastSeen">—</span></span>
+        <button class="btn ghost" id="logoutBtn" type="button">Bağlantıyı kes</button>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script>
+const BROKER = "wss://rd199700.ala.us-east-1.emqxsl.com:8084/mqtt";
+const PREFIX = "iotekip-zehra/";
+
+const SENSORS = [
+  { key: "sicaklik", name: "Sıcaklık", unit: "°C", max: 50, limit: 40, digits: 1 },
+  { key: "nem", name: "Nem", unit: "%", max: 100, limit: 80, digits: 0 },
+  { key: "gaz", name: "Gaz (MQ-2)", unit: "%", max: 100, limit: 67, digits: 0 },
+  { key: "su", name: "Su sızıntısı", unit: "%", max: 100, limit: 31, digits: 0 },
+  { key: "sutaban", name: "Zemin taşkını", unit: "%", max: 100, limit: 49, digits: 0 }
+];
+
+const CONTROLS = [
+  { key: "fan", title: "Fan", desc: "Havalandırmayı çalıştırır" },
+  { key: "pencere", title: "Pencere", desc: "Servo ile pencereyi açar" },
+  { key: "pompa", title: "Pompa", desc: "Suyu tahliye eder (en fazla 20 sn)" },
+  { key: "led", title: "Uyarı LED'i", desc: "LED'i yakar" }
+];
+
+const $ = (id) => document.getElementById(id);
+let client = null;
+let authFailed = false;
+
+function buildSensors() {
+  const box = $("sensors");
+  SENSORS.forEach((s) => {
+    const el = document.createElement("div");
+    el.className = "card sensor";
+    el.id = "s-" + s.key;
+    el.innerHTML =
+      '<div class="name">' + s.name + '</div>' +
+      '<div class="reading"><span class="num">—</span><small>' + s.unit + '</small></div>' +
+      '<div class="bar"><div class="fill"></div><div class="tick" style="left:' + (s.limit / s.max * 100) + '%"></div></div>' +
+      '<div class="limit">Eşik: ' + s.limit + ' ' + s.unit + '</div>';
+    box.appendChild(el);
+  });
+}
+
+function buildControls() {
+  const box = $("controls");
+  CONTROLS.forEach((c) => {
+    const row = document.createElement("div");
+    row.className = "ctrl";
+    row.innerHTML =
+      '<div><div class="t">' + c.title + '</div><div class="d">' + c.desc + '</div></div>' +
+      '<button class="switch" type="button" role="switch" aria-checked="false" aria-label="' + c.title + '" id="c-' + c.key + '"></button>';
+    box.appendChild(row);
+    row.querySelector("button").addEventListener("click", (e) => {
+      const btn = e.currentTarget;
+      const next = btn.getAttribute("aria-checked") !== "true";
+      if (!client || !client.connected) return;
+      client.publish(PREFIX + "komut/" + c.key, next ? "1" : "0", { qos: 1, retain: false });
+      btn.setAttribute("aria-checked", String(next));
+    });
+  });
+}
+
+function setConn(state, text) {
+  const p = $("conn");
+  p.className = "pill " + state;
+  $("connText").textContent = text;
+  document.querySelectorAll(".switch").forEach((b) => (b.disabled = state !== "on"));
+}
+
+function updateSensor(key, raw) {
+  const s = SENSORS.find((x) => x.key === key);
+  const val = parseFloat(raw);
+  if (!s || isNaN(val)) return;
+  const el = $("s-" + key);
+  el.querySelector(".num").textContent = val.toFixed(s.digits);
+  el.querySelector(".fill").style.width = Math.min(100, Math.max(0, val / s.max * 100)) + "%";
+  el.classList.toggle("over", val > s.limit);
+}
+
+function updateState(id, text, activeWord) {
+  const el = $(id);
+  el.textContent = text;
+  el.className = "v " + (text === activeWord ? "act" : "good");
+}
+
+function onMessage(topic, payload) {
+  const key = topic.replace(PREFIX, "");
+  const msg = payload.toString().trim();
+  $("lastSeen").textContent = new Date().toLocaleTimeString("tr-TR");
+
+  if (SENSORS.some((s) => s.key === key)) return updateSensor(key, msg);
+
+  if (key === "alarm") {
+    const normal = msg === "Normal";
+    $("alarmText").textContent = normal ? "Normal" : msg.replace(/!\s*/g, " · ").replace(/ · $/, "");
+    $("alarmBox").classList.toggle("hot", !normal);
+  } else if (key === "pencere") {
+    updateState("pencereVal", msg, "ACIK");
+  } else if (key === "fan") {
+    updateState("fanVal", msg, "CALISIYOR");
+  } else if (key === "pompa") {
+    updateState("pompaVal", msg, "CALISIYOR");
+  } else if (key === "durum") {
+    const on = msg === "ONLINE";
+    $("devPill").className = "pill " + (on ? "on" : "off");
+    $("devText").textContent = "CİHAZ: " + msg;
+  }
+}
+
+function connect(username, password) {
+  authFailed = false;
+  $("err").textContent = "";
+  $("loginBtn").disabled = true;
+  setConn("wait", "BAĞLANIYOR…");
+
+  client = mqtt.connect(BROKER, {
+    username,
+    password,
+    clientId: "web-" + Math.random().toString(16).slice(2, 10),
+    clean: true,
+    connectTimeout: 8000,
+    reconnectPeriod: 3000,
+    keepalive: 30
+  });
+
+  client.on("connect", () => {
+    setConn("on", "BAĞLI");
+    $("loginBtn").disabled = false;
+    $("loginForm").hidden = true;
+    $("panel").hidden = false;
+    const topics = SENSORS.map((s) => PREFIX + s.key).concat(
+      ["alarm", "pencere", "fan", "pompa", "durum"].map((t) => PREFIX + t)
+    );
+    client.subscribe(topics, { qos: 1 });
+  });
+
+  client.on("message", onMessage);
+
+  client.on("reconnect", () => {
+    if (!authFailed) setConn("wait", "YENİDEN BAĞLANIYOR…");
+  });
+
+  client.on("offline", () => setConn("off", "BAĞLANTI YOK"));
+
+  client.on("error", (e) => {
+    const m = String(e && e.message || e);
+    if (/not authorized|bad user|password|code 4|code 5/i.test(m)) {
+      authFailed = true;
+      $("err").textContent = "Kullanıcı adı veya şifre hatalı.";
+    } else {
+      $("err").textContent = "Sunucuya bağlanılamadı: " + m;
+    }
+    if (authFailed) disconnect();
+    $("loginBtn").disabled = false;
+  });
+}
+
+function disconnect() {
+  if (client) client.end(true);
+  client = null;
+  setConn("off", "BAĞLI DEĞİL");
+  $("panel").hidden = true;
+  $("loginForm").hidden = false;
+  $("pass").value = "";
+}
+
+buildSensors();
+buildControls();
+setConn("off", "BAĞLI DEĞİL");
+
+$("loginForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (typeof mqtt === "undefined") {
+    $("err").textContent = "MQTT kütüphanesi yüklenemedi. İnternet bağlantısını kontrol edin.";
+    return;
+  }
+  connect($("user").value.trim(), $("pass").value);
+});
+
+$("logoutBtn").addEventListener("click", disconnect);
+</script>
+</body>
+</html>
