@@ -148,6 +148,8 @@ Tüm konular `iotekip-zehra/` önekini kullanır.
 ### 5. Web dashboard
 
 `docs/index.html` dosyası tarayıcıda açılır. Dashboard kullanıcı adı ve şifresiyle bağlanılır; şifre hiçbir yerde saklanmaz. Dashboard GitHub Pages üzerinden de yayınlanabilir (**Settings → Pages → main → /docs**).
+**Canlı dashboard:** https://KULLANICI_ADINIZ.github.io/iot-tehlike-algilama/
+**Proje videosu:** (video bağlantısı)
 
 ## Test Yöntemi
 
