@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1060" viewBox="0 0 1400 1060" font-family="Arial, Helvetica, sans-serif">
+  <rect width="1400" height="1060" fill="#ffffff"/>
+
+  <text x="40" y="52" font-size="26" font-weight="bold" fill="#16202b">Devre Şeması</text>
+  <text x="40" y="80" font-size="15" fill="#5b6876">Akıllı iç mekân çoklu tehlike algılama ve otonom müdahale sistemi</text>
+
+  <g font-size="13" fill="#16202b">
+    <line x1="900" y1="46" x2="930" y2="46" stroke="#1f6feb" stroke-width="3"/>
+    <text x="938" y="51">Sinyal</text>
+    <line x1="1010" y1="46" x2="1040" y2="46" stroke="#d1242f" stroke-width="3"/>
+    <text x="1048" y="51">5V</text>
+    <line x1="1090" y1="46" x2="1120" y2="46" stroke="#e8890c" stroke-width="3"/>
+    <text x="1128" y="51">3V3</text>
+    <line x1="1180" y1="46" x2="1210" y2="46" stroke="#24292f" stroke-width="3"/>
+    <text x="1218" y="51">GND</text>
+  </g>
+
+  <g stroke="#1f6feb" stroke-width="3" fill="none">
+    <line x1="330" y1="200" x2="560" y2="200"/>
+    <line x1="330" y1="330" x2="560" y2="330"/>
+    <line x1="330" y1="460" x2="370" y2="460"/>
+    <line x1="430" y1="460" x2="560" y2="460"/>
+    <line x1="330" y1="650" x2="560" y2="650"/>
+    <line x1="800" y1="180" x2="1000" y2="180"/>
+    <line x1="800" y1="270" x2="1000" y2="270"/>
+    <line x1="800" y1="360" x2="1000" y2="360"/>
+    <line x1="800" y1="480" x2="1000" y2="480"/>
+    <line x1="800" y1="620" x2="1000" y2="620"/>
+  </g>
+
+  <g stroke="#24292f" stroke-width="2" fill="none">
+    <line x1="470" y1="460" x2="470" y2="480"/>
+    <line x1="470" y1="530" x2="470" y2="545"/>
+    <line x1="470" y1="595" x2="470" y2="605"/>
+    <line x1="452" y1="605" x2="488" y2="605" stroke-width="3"/>
+    <line x1="458" y1="611" x2="482" y2="611" stroke-width="3"/>
+    <line x1="464" y1="617" x2="476" y2="617" stroke-width="3"/>
+  </g>
+  <circle cx="470" cy="460" r="5" fill="#1f6feb"/>
+  <g fill="#fff8e6" stroke="#8a5a00" stroke-width="2">
+    <rect x="370" y="450" width="60" height="20" rx="3"/>
+    <rect x="460" y="480" width="20" height="50" rx="3"/>
+    <rect x="460" y="545" width="20" height="50" rx="3"/>
+  </g>
+  <g font-size="12" fill="#8a5a00" font-weight="bold">
+    <text x="400" y="445" text-anchor="middle">10kΩ</text>
+    <text x="488" y="510">10kΩ</text>
+    <text x="488" y="575">10kΩ</text>
+  </g>
+  <text x="345" y="545" font-size="12" fill="#5b6876">Gerilim bölücü</text>
+  <text x="345" y="561" font-size="12" fill="#5b6876">D35 ≈ AO × 2/3</text>
+
+  <g>
+    <rect x="560" y="120" width="240" height="620" rx="14" fill="#1b2733" stroke="#0d141b" stroke-width="2"/>
+    <text x="680" y="400" font-size="24" font-weight="bold" fill="#ffffff" text-anchor="middle">ESP32</text>
+    <text x="680" y="426" font-size="14" fill="#a9b6c3" text-anchor="middle">DevKit · 30 pin</text>
+    <text x="680" y="446" font-size="14" fill="#a9b6c3" text-anchor="middle">Wi-Fi · MQTT/TLS</text>
+    <g font-size="15" font-weight="bold" fill="#ffffff">
+      <text x="575" y="205">D4</text>
+      <text x="575" y="335">D34</text>
+      <text x="575" y="465">D35</text>
+      <text x="575" y="655">D32</text>
+      <text x="785" y="185" text-anchor="end">D13</text>
+      <text x="785" y="275" text-anchor="end">D14</text>
+      <text x="785" y="365" text-anchor="end">D18</text>
+      <text x="785" y="485" text-anchor="end">D26</text>
+      <text x="785" y="625" text-anchor="end">D27</text>
+    </g>
+    <g fill="#ffffff">
+      <circle cx="560" cy="200" r="5"/><circle cx="560" cy="330" r="5"/><circle cx="560" cy="460" r="5"/><circle cx="560" cy="650" r="5"/>
+      <circle cx="800" cy="180" r="5"/><circle cx="800" cy="270" r="5"/><circle cx="800" cy="360" r="5"/><circle cx="800" cy="480" r="5"/><circle cx="800" cy="620" r="5"/>
+    </g>
+  </g>
+
+  <g font-size="12" fill="#5b6876">
+    <rect x="560" y="752" width="240" height="30" rx="6" fill="#f2f4f7" stroke="#d6dce3"/>
+    <text x="680" y="772" text-anchor="middle">USB 5V → VIN · 3V3 çıkışı · ortak GND</text>
+  </g>
+
+  <g>
+    <rect x="80" y="160" width="250" height="80" rx="10" fill="#f6f8fa" stroke="#9aa6b2" stroke-width="2"/>
+    <text x="96" y="190" font-size="17" font-weight="bold" fill="#16202b">DHT11</text>
+    <text x="96" y="211" font-size="13" fill="#5b6876">Sıcaklık ve nem</text>
+    <text x="96" y="229" font-size="12" font-weight="bold" fill="#e8890c">VCC 3V3 <tspan fill="#24292f">· GND</tspan></text>
+
+    <rect x="80" y="290" width="250" height="80" rx="10" fill="#f6f8fa" stroke="#9aa6b2" stroke-width="2"/>
+    <text x="96" y="320" font-size="17" font-weight="bold" fill="#16202b">Su sızıntısı sensörü</text>
+    <text x="96" y="341" font-size="13" fill="#5b6876">HW-038 (kırmızı) · analog</text>
+    <text x="96" y="359" font-size="12" font-weight="bold" fill="#e8890c">VCC 3V3 <tspan fill="#24292f">· GND</tspan></text>
+
+    <rect x="80" y="410" width="250" height="90" rx="10" fill="#f6f8fa" stroke="#9aa6b2" stroke-width="2"/>
+    <text x="96" y="440" font-size="17" font-weight="bold" fill="#16202b">MQ-2 gaz sensörü</text>
+    <text x="96" y="461" font-size="13" fill="#5b6876">FC-22 · AO çıkışı (0–5V)</text>
+    <text x="96" y="481" font-size="12" font-weight="bold" fill="#d1242f">VCC 5V (VIN) <tspan fill="#24292f">· GND</tspan></text>
+    <text x="318" y="456" font-size="11" fill="#5b6876" text-anchor="end">AO</text>
+
+    <rect x="80" y="610" width="250" height="80" rx="10" fill="#f6f8fa" stroke="#9aa6b2" stroke-width="2"/>
+    <text x="96" y="640" font-size="17" font-weight="bold" fill="#16202b">Su taşkını sensörü</text>
+    <text x="96" y="661" font-size="13" fill="#5b6876">Zemin probu · analog</text>
+    <text x="96" y="679" font-size="12" font-weight="bold" fill="#e8890c">VCC 3V3 <tspan fill="#24292f">· GND</tspan></text>
+  </g>
+
+  <g>
+    <rect x="1000" y="150" width="330" height="60" rx="10" fill="#f6f8fa" stroke="#9aa6b2" stroke-width="2"/>
+    <text x="1016" y="176" font-size="16" font-weight="bold" fill="#16202b">Uyarı LED'i</text>
+    <text x="1016" y="197" font-size="12" fill="#5b6876">Anot ← D13 · katot → 330Ω → <tspan fill="#24292f" font-weight="bold">GND</tspan></text>
+
+    <rect x="1000" y="240" width="330" height="60" rx="10" fill="#f6f8fa" stroke="#9aa6b2" stroke-width="2"/>
+    <text x="1016" y="266" font-size="16" font-weight="bold" fill="#16202b">Pasif buzzer</text>
+    <text x="1016" y="287" font-size="12" fill="#5b6876">Uzun bacak ← D14 · kısa bacak → <tspan fill="#24292f" font-weight="bold">GND</tspan></text>
+
+    <rect x="1000" y="330" width="330" height="60" rx="10" fill="#f6f8fa" stroke="#9aa6b2" stroke-width="2"/>
+    <text x="1016" y="356" font-size="16" font-weight="bold" fill="#16202b">SG90 servo (pencere)</text>
+    <text x="1016" y="377" font-size="12" font-weight="bold" fill="#d1242f">VCC 5V (VIN) <tspan fill="#24292f">· GND</tspan> <tspan fill="#5b6876" font-weight="normal">· sinyal ← D18</tspan></text>
+
+    <rect x="1000" y="440" width="330" height="80" rx="10" fill="#eef4ff" stroke="#1f6feb" stroke-width="2"/>
+    <text x="1016" y="468" font-size="16" font-weight="bold" fill="#16202b">Fan rölesi</text>
+    <text x="1016" y="489" font-size="12" fill="#5b6876">IN ← D26 · aktif-LOW</text>
+    <text x="1016" y="508" font-size="12" font-weight="bold" fill="#e8890c">VCC 3V3 <tspan fill="#24292f">· GND</tspan></text>
+
+    <rect x="1000" y="580" width="330" height="80" rx="10" fill="#eef4ff" stroke="#1f6feb" stroke-width="2"/>
+    <text x="1016" y="608" font-size="16" font-weight="bold" fill="#16202b">Pompa rölesi</text>
+    <text x="1016" y="629" font-size="12" fill="#5b6876">IN ← D27 · aktif-LOW</text>
+    <text x="1016" y="648" font-size="12" font-weight="bold" fill="#e8890c">VCC 3V3 <tspan fill="#24292f">· GND</tspan></text>
+  </g>
+  <text x="1165" y="690" font-size="12" fill="#5b6876" text-anchor="middle">Kontak tarafı aşağıdaki güç devresinde</text>
+
+  <line x1="40" y1="815" x2="1360" y2="815" stroke="#d6dce3" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="40" y="845" font-size="17" font-weight="bold" fill="#16202b">Güç devresi (fan ve pompa)</text>
+  <text x="40" y="866" font-size="13" fill="#5b6876">Motorlar ESP32'den değil, güç modülünden beslenir. Röle yalnızca + hattını açıp kapatır.</text>
+
+  <g>
+    <rect x="80" y="890" width="220" height="130" rx="10" fill="#1b2733" stroke="#0d141b" stroke-width="2"/>
+    <text x="96" y="922" font-size="16" font-weight="bold" fill="#ffffff">HW-131</text>
+    <text x="96" y="943" font-size="12" fill="#a9b6c3">Güç modülü</text>
+    <text x="96" y="961" font-size="12" fill="#a9b6c3">9V 1A adaptör → 5V</text>
+    <text x="284" y="925" font-size="13" font-weight="bold" fill="#ff7b72" text-anchor="end">+5V</text>
+    <text x="250" y="1008" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">GND</text>
+  </g>
+
+  <g stroke="#d1242f" stroke-width="3" fill="none">
+    <polyline points="300,920 400,920 400,980"/>
+    <line x1="400" y1="920" x2="480" y2="920"/>
+    <line x1="400" y1="980" x2="480" y2="980"/>
+    <line x1="680" y1="920" x2="860" y2="920"/>
+    <line x1="680" y1="980" x2="860" y2="980"/>
+  </g>
+  <circle cx="400" cy="920" r="5" fill="#d1242f"/>
+
+  <g stroke="#24292f" stroke-width="3" fill="none">
+    <polyline points="1060,920 1150,920 1150,1040 250,1040 250,1020"/>
+    <line x1="1060" y1="980" x2="1150" y2="980"/>
+  </g>
+  <circle cx="1150" cy="980" r="5" fill="#24292f"/>
+
+  <g>
+    <rect x="480" y="900" width="200" height="40" rx="8" fill="#eef4ff" stroke="#1f6feb" stroke-width="2"/>
+    <text x="580" y="925" font-size="14" font-weight="bold" fill="#16202b" text-anchor="middle">Fan rölesi</text>
+    <rect x="480" y="960" width="200" height="40" rx="8" fill="#eef4ff" stroke="#1f6feb" stroke-width="2"/>
+    <text x="580" y="985" font-size="14" font-weight="bold" fill="#16202b" text-anchor="middle">Pompa rölesi</text>
+    <g font-size="11" font-weight="bold" fill="#5b6876">
+      <text x="486" y="912">COM</text>
+      <text x="674" y="912" text-anchor="end">NO</text>
+      <text x="486" y="972">COM</text>
+      <text x="674" y="972" text-anchor="end">NO</text>
+    </g>
+
+    <rect x="860" y="900" width="200" height="40" rx="8" fill="#f6f8fa" stroke="#9aa6b2" stroke-width="2"/>
+    <text x="960" y="925" font-size="14" font-weight="bold" fill="#16202b" text-anchor="middle">5V fan (30×30)</text>
+    <rect x="860" y="960" width="200" height="40" rx="8" fill="#f6f8fa" stroke="#9aa6b2" stroke-width="2"/>
+    <text x="960" y="985" font-size="14" font-weight="bold" fill="#16202b" text-anchor="middle">Mini dalgıç pompa</text>
+    <g font-size="12" font-weight="bold">
+      <text x="868" y="914" fill="#d1242f">+</text>
+      <text x="1052" y="914" fill="#24292f" text-anchor="end">−</text>
+      <text x="868" y="974" fill="#d1242f">+</text>
+      <text x="1052" y="974" fill="#24292f" text-anchor="end">−</text>
+    </g>
+  </g>
+
+  <g font-size="12" fill="#5b6876">
+    <text x="1190" y="915">NC kontakları boş.</text>
+    <text x="1190" y="933">Röle bırakınca motor</text>
+    <text x="1190" y="951">durur (güvenli taraf).</text>
+  </g>
+</svg>
